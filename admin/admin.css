@@ -1,0 +1,467 @@
+/* ==================================================
+   VARIABLES
+================================================== */
+:root {
+  --sidebar-full: 260px;
+  --sidebar-mini: 78px;
+
+  --green-dark: #355a44;
+  --green-mid: #5f7f57;
+  --green-light: #a9c47f;
+
+  --bg-main: #f5f7f4;
+  --bg-card: #ffffff;
+
+  --text-main: #0f172a;
+  --text-muted: #475569;
+
+  --danger: #dc2626;
+
+  --radius-sm: 10px;
+  --radius-md: 10px;
+  --radius-lg: 25px;
+
+  --shadow: 0 12px 30px rgba(0,0,0,.15);
+}
+
+/* ==================================================
+   RESET
+================================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Inter", system-ui, sans-serif;
+  background: var(--bg-main);
+  color: var(--text-main);
+  min-height: 100vh;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ==================================================
+   SIDEBAR
+================================================== */
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--sidebar-full);
+  height: 100vh;
+  background: linear-gradient(
+    180deg,
+    var(--green-dark),
+    var(--green-mid),
+    var(--green-light)
+  );
+  padding: 28px 18px;
+  display: flex;
+  flex-direction: column;
+  color: #ffffff;
+  box-shadow: 6px 0 25px rgba(0,0,0,.18);
+  z-index: 100;
+}
+
+/* Brand */
+.topbar .brand {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 28px;
+}
+
+/* ==================================================
+   SIDEBAR LINKS (FIXED COLORS)
+================================================== */
+.topbar a,
+.topbar a:visited,
+.topbar a:hover,
+.topbar a:active {
+  color: #ffffff !important;
+  text-decoration: none !important;
+}
+
+.topbar a i {
+  color: #ffffff !important;
+}
+
+/* ==================================================
+   NAV
+================================================== */
+.topbar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.topbar nav a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 500;
+  transition: background .2s ease;
+}
+
+.topbar nav a i {
+  width: 22px;
+  text-align: center;
+  font-size: 16px;
+}
+
+.topbar nav a:hover {
+  background: rgba(255,255,255,.18);
+}
+
+.topbar nav a.active {
+  background: rgba(255,255,255,.32);
+  font-weight: 600;
+}
+
+/* ==================================================
+   ACTIONS
+================================================== */
+.topbar .actions {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.topbar .actions a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+}
+
+.topbar .actions a.logout {
+  background: var(--danger);
+  font-weight: 600;
+}
+
+/* ==================================================
+   MAIN CONTENT
+================================================== */
+.main {
+  margin-left: var(--sidebar-full);
+  padding: 56px;
+  width: 100%;
+  max-width: 1100px;
+  transition: margin-left .25s ease;
+}
+
+/* ==================================================
+   CARDS
+================================================== */
+.card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+  width: 100%;
+}
+
+/* ==================================================
+   FORMS
+================================================== */
+form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+label {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+input,
+textarea {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(0,0,0,.1);
+  background: #ffffff;
+}
+
+textarea {
+  min-height: 90px;
+}
+
+.actions-row {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+/* ==================================================
+   BUTTONS
+================================================== */
+button {
+  background: var(--green-dark);
+  color: #ffffff;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button.delete {
+  background: transparent;
+  border: 1px solid var(--danger);
+  color: var(--danger);
+}
+
+/* ==================================================
+   EDUCATION LOGO – NO OVERLAP (FINAL)
+================================================== */
+.card img {
+  max-width: 96px;
+  max-height: 96px;
+  object-fit: contain;
+
+  display: block;
+  margin-bottom: 16px;
+
+  background: #ffffff;
+  padding: 10px;
+  border-radius: 14px;
+
+  box-shadow: 0 6px 16px rgba(0,0,0,.15);
+}
+
+/* ==================================================
+   TABLET – COLLAPSED SIDEBAR
+================================================== */
+@media (max-width: 1100px) {
+  .topbar {
+    width: var(--sidebar-mini);
+    padding: 20px 10px;
+  }
+
+  .topbar .brand {
+    display: none;
+  }
+
+  .topbar nav a span,
+  .topbar .actions a span {
+    display: none;
+  }
+
+  .topbar nav a,
+  .topbar .actions a {
+    justify-content: center;
+    padding: 14px;
+  }
+
+  .main {
+    margin-left: var(--sidebar-mini);
+    padding: 36px;
+  }
+}
+
+/* ==================================================
+   MOBILE – STACKED
+================================================== */
+@media (max-width: 768px) {
+  .topbar {
+    position: relative;
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: 16px;
+  }
+
+  .topbar nav {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .topbar nav a {
+    justify-content: center;
+  }
+
+  .topbar .actions {
+    width: 100%;
+  }
+
+  .main {
+    margin-left: 0;
+    padding: 24px;
+  }
+
+  form {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================
+   GLOBAL ADMIN CONTENT SPACING FIX
+   (Applies to ALL admin pages)
+========================================= */
+
+/* Center all card titles */
+.card h1,
+.card h2 {
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+/* Center subtitles / descriptions */
+.card > p {
+  text-align: center;
+  margin-bottom: 36px;
+  color: #475569;
+}
+
+/* Universal form layout */
+.card form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px 32px; /* vertical | horizontal spacing */
+}
+
+/* Full-width fields (textarea, long inputs) */
+.card form textarea,
+.card form .full,
+.card form .actions-row {
+  grid-column: 1 / -1;
+}
+
+/* Consistent form-group spacing */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Inputs breathing room */
+.form-group input,
+.form-group textarea {
+  padding: 14px 16px;
+  font-size: 14px;
+}
+
+/* Textarea height consistency */
+.form-group textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* Buttons spacing */
+.actions-row {
+  margin-top: 24px;
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+}
+
+/* Cards spacing consistency */
+.card {
+  margin-bottom: 32px;
+}
+
+/* ==========================
+   RESPONSIVE (ALL ADMIN)
+========================== */
+@media (max-width: 768px) {
+  .card form {
+    grid-template-columns: 1fr;
+  }
+
+  .card h1,
+  .card h2 {
+    font-size: 22px;
+  }
+
+  .actions-row {
+    flex-direction: column;
+  }
+}
+
+/* =======================================
+   LOGIN PAGE DESIGN
+======================================= */
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(
+    180deg,
+    var(--green-dark),
+    var(--green-mid),
+    var(--green-light)
+  );
+}
+
+.login-wrapper {
+  width: 100%;
+  max-width: 420px;
+  padding: 20px;
+}
+
+.login-card {
+  background: var(--bg-card);
+  padding: 36px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.login-card h2 {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.login-card p {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+.login-card .form-group {
+  text-align: left;
+  margin-bottom: 18px;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(0,0,0,.15);
+}
+
+.login-card button {
+  width: 100%;
+}
+
+/* Error message */
+.login-error {
+  background: #fee2e2;
+  color: #991b1b;
+  padding: 10px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 18px;
+  font-size: 13px;
+}
